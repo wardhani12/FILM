@@ -1,5 +1,11 @@
+Options -Indexes
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Jangan ganggu validasi AutoSSL cPanel
+    RewriteCond %{REQUEST_URI} ^/\.well-known/
+    RewriteRule ^ - [L]
 
     # Blokir akses langsung ke file sensitif
     RewriteRule ^(\.env|\.git|composer\.(json|lock)|artisan|phpunit\.xml) - [F,L]

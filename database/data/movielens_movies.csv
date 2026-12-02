@@ -1,0 +1,233 @@
+movieId,title,genres
+1,"Toy Story (1995)",Adventure|Animation|Children|Comedy|Fantasy
+3,"Grumpier Old Men (1995)",Comedy|Romance
+6,"Heat (1995)",Action|Crime|Thriller
+47,"Seven (a.k.a. Se7en) (1995)",Mystery|Thriller
+50,"Usual Suspects, The (1995)",Crime|Mystery|Thriller
+70,"From Dusk Till Dawn (1996)",Action|Comedy|Horror|Thriller
+101,"Bottle Rocket (1996)",Adventure|Comedy|Crime|Romance
+110,"Braveheart (1995)",Action|Drama|War
+151,"Rob Roy (1995)",Action|Drama|Romance|War
+157,"Canadian Bacon (1995)",Comedy|War
+163,"Desperado (1995)",Action|Romance|Western
+216,"Billy Madison (1995)",Comedy
+223,"Clerks (1994)",Comedy
+231,"Dumb & Dumber (Dumb and Dumber) (1994)",Adventure|Comedy
+235,"Ed Wood (1994)",Comedy|Drama
+260,"Star Wars: Episode IV - A New Hope (1977)",Action|Adventure|Sci-Fi
+296,"Pulp Fiction (1994)",Comedy|Crime|Drama|Thriller
+316,"Stargate (1994)",Action|Adventure|Sci-Fi
+333,"Tommy Boy (1995)",Comedy
+349,"Clear and Present Danger (1994)",Action|Crime|Drama|Thriller
+356,"Forrest Gump (1994)",Comedy|Drama|Romance|War
+362,"Jungle Book, The (1994)",Adventure|Children|Romance
+367,"Mask, The (1994)",Action|Comedy|Crime|Fantasy
+423,"Blown Away (1994)",Action|Thriller
+441,"Dazed and Confused (1993)",Comedy
+457,"Fugitive, The (1993)",Thriller
+480,"Jurassic Park (1993)",Action|Adventure|Sci-Fi|Thriller
+500,"Mrs. Doubtfire (1993)",Comedy|Drama
+527,"Schindler's List (1993)",Drama|War
+543,"So I Married an Axe Murderer (1993)",Comedy|Romance|Thriller
+552,"Three Musketeers, The (1993)",Action|Adventure|Comedy|Romance
+553,"Tombstone (1993)",Action|Drama|Western
+590,"Dances with Wolves (1990)",Adventure|Drama|Western
+592,"Batman (1989)",Action|Crime|Thriller
+593,"Silence of the Lambs, The (1991)",Crime|Horror|Thriller
+596,"Pinocchio (1940)",Animation|Children|Fantasy|Musical
+608,"Fargo (1996)",Comedy|Crime|Drama|Thriller
+648,"Mission: Impossible (1996)",Action|Adventure|Mystery|Thriller
+661,"James and the Giant Peach (1996)",Adventure|Animation|Children|Fantasy|Musical
+673,"Space Jam (1996)",Adventure|Animation|Children|Comedy|Fantasy|Sci-Fi
+733,"Rock, The (1996)",Action|Adventure|Thriller
+736,"Twister (1996)",Action|Adventure|Romance|Thriller
+780,"Independence Day (a.k.a. ID4) (1996)",Action|Adventure|Sci-Fi|Thriller
+804,"She's the One (1996)",Comedy|Romance
+919,"Wizard of Oz, The (1939)",Adventure|Children|Fantasy|Musical
+923,"Citizen Kane (1941)",Drama|Mystery
+940,"Adventures of Robin Hood, The (1938)",Action|Adventure|Romance
+943,"Ghost and Mrs. Muir, The (1947)",Drama|Fantasy|Romance
+954,"Mr. Smith Goes to Washington (1939)",Drama
+1009,"Escape to Witch Mountain (1975)",Adventure|Children|Fantasy
+1023,"Winnie the Pooh and the Blustery Day (1968)",Animation|Children|Musical
+1024,"Three Caballeros, The (1945)",Animation|Children|Musical
+1025,"Sword in the Stone, The (1963)",Animation|Children|Fantasy|Musical
+1029,"Dumbo (1941)",Animation|Children|Drama|Musical
+1030,"Pete's Dragon (1977)",Adventure|Animation|Children|Musical
+1031,"Bedknobs and Broomsticks (1971)",Adventure|Children|Musical
+1032,"Alice in Wonderland (1951)",Adventure|Animation|Children|Fantasy|Musical
+1042,"That Thing You Do! (1996)",Comedy|Drama
+1049,"Ghost and the Darkness, The (1996)",Action|Adventure
+1060,"Swingers (1996)",Comedy|Drama
+1073,"Willy Wonka & the Chocolate Factory (1971)",Children|Comedy|Fantasy|Musical
+1080,"Monty Python's Life of Brian (1979)",Comedy
+1089,"Reservoir Dogs (1992)",Crime|Mystery|Thriller
+1090,"Platoon (1986)",Drama|War
+1092,"Basic Instinct (1992)",Crime|Mystery|Thriller
+1097,"E.T. the Extra-Terrestrial (1982)",Children|Drama|Sci-Fi
+1127,"Abyss, The (1989)",Action|Adventure|Sci-Fi|Thriller
+1136,"Monty Python and the Holy Grail (1975)",Adventure|Comedy|Fantasy
+1196,"Star Wars: Episode V - The Empire Strikes Back (1980)",Action|Adventure|Sci-Fi
+1197,"Princess Bride, The (1987)",Action|Adventure|Comedy|Fantasy|Romance
+1198,"Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark) (1981)",Action|Adventure
+1206,"Clockwork Orange, A (1971)",Crime|Drama|Sci-Fi|Thriller
+1208,"Apocalypse Now (1979)",Action|Drama|War
+1210,"Star Wars: Episode VI - Return of the Jedi (1983)",Action|Adventure|Sci-Fi
+1213,"Goodfellas (1990)",Crime|Drama
+1214,"Alien (1979)",Horror|Sci-Fi
+1219,"Psycho (1960)",Crime|Horror
+1220,"Blues Brothers, The (1980)",Action|Comedy|Musical
+1222,"Full Metal Jacket (1987)",Drama|War
+1224,"Henry V (1989)",Action|Drama|Romance|War
+1226,"Quiet Man, The (1952)",Drama|Romance
+1240,"Terminator, The (1984)",Action|Sci-Fi|Thriller
+1256,"Duck Soup (1933)",Comedy|Musical|War
+1258,"Shining, The (1980)",Horror
+1265,"Groundhog Day (1993)",Comedy|Fantasy|Romance
+1270,"Back to the Future (1985)",Adventure|Comedy|Sci-Fi
+1275,"Highlander (1986)",Action|Adventure|Fantasy
+1278,"Young Frankenstein (1974)",Comedy|Fantasy
+1282,"Fantasia (1940)",Animation|Children|Fantasy|Musical
+1291,"Indiana Jones and the Last Crusade (1989)",Action|Adventure
+1298,"Pink Floyd: The Wall (1982)",Drama|Musical
+1348,"Nosferatu (Nosferatu, eine Symphonie des Grauens) (1922)",Horror
+1377,"Batman Returns (1992)",Action|Crime
+1396,"Sneakers (1992)",Action|Comedy|Crime|Drama|Sci-Fi
+1408,"Last of the Mohicans, The (1992)",Action|Romance|War|Western
+1445,"McHale's Navy (1997)",Comedy|War
+1473,"Best Men (1997)",Action|Comedy|Crime|Drama
+1500,"Grosse Pointe Blank (1997)",Comedy|Crime|Romance
+1517,"Austin Powers: International Man of Mystery (1997)",Action|Adventure|Comedy
+1552,"Con Air (1997)",Action|Adventure|Thriller
+1573,"Face/Off (1997)",Action|Crime|Drama|Thriller
+1580,"Men in Black (a.k.a. MIB) (1997)",Action|Comedy|Sci-Fi
+1587,"Conan the Barbarian (1982)",Action|Adventure|Fantasy
+1617,"L.A. Confidential (1997)",Crime|Film-Noir|Mystery|Thriller
+1620,"Kiss the Girls (1997)",Crime|Drama|Mystery|Thriller
+1625,"Game, The (1997)",Drama|Mystery|Thriller
+1644,"I Know What You Did Last Summer (1997)",Horror|Mystery|Thriller
+1676,"Starship Troopers (1997)",Action|Sci-Fi
+1732,"Big Lebowski, The (1998)",Comedy|Crime
+1777,"Wedding Singer, The (1998)",Comedy|Romance
+1793,"Welcome to Woop-Woop (1997)",Comedy
+1804,"Newton Boys, The (1998)",Crime|Drama
+1805,"Wild Things (1998)",Crime|Drama|Mystery|Thriller
+1920,"Small Soldiers (1998)",Animation|Children|Fantasy|War
+1927,"All Quiet on the Western Front (1930)",Action|Drama|War
+1954,"Rocky (1976)",Drama
+1967,"Labyrinth (1986)",Adventure|Fantasy|Musical
+2000,"Lethal Weapon (1987)",Action|Comedy|Crime|Drama
+2005,"Goonies, The (1985)",Action|Adventure|Children|Comedy|Fantasy
+2012,"Back to the Future Part III (1990)",Adventure|Comedy|Sci-Fi|Western
+2018,"Bambi (1942)",Animation|Children|Drama
+2028,"Saving Private Ryan (1998)",Action|Drama|War
+2033,"Black Cauldron, The (1985)",Adventure|Animation|Children|Fantasy
+2046,"Flight of the Navigator (1986)",Adventure|Children|Sci-Fi
+2048,"Great Mouse Detective, The (1986)",Action|Animation|Children|Crime
+2054,"Honey, I Shrunk the Kids (1989)",Adventure|Children|Comedy|Fantasy|Sci-Fi
+2058,"Negotiator, The (1998)",Action|Crime|Drama|Mystery|Thriller
+2078,"Jungle Book, The (1967)",Animation|Children|Comedy|Musical
+2090,"Rescuers, The (1977)",Adventure|Animation|Children|Crime|Drama
+2093,"Return to Oz (1985)",Adventure|Children|Fantasy
+2094,"Rocketeer, The (1991)",Action|Adventure|Sci-Fi
+2096,"Sleeping Beauty (1959)",Animation|Children|Musical
+2099,"Song of the South (1946)",Adventure|Animation|Children|Musical
+2105,"Tron (1982)",Action|Adventure|Sci-Fi
+2115,"Indiana Jones and the Temple of Doom (1984)",Action|Adventure|Fantasy
+2116,"Lord of the Rings, The (1978)",Adventure|Animation|Children|Fantasy
+2137,"Charlotte's Web (1973)",Animation|Children
+2139,"Secret of NIMH, The (1982)",Adventure|Animation|Children|Drama
+2141,"American Tail, An (1986)",Adventure|Animation|Children|Comedy
+2143,"Legend (1985)",Adventure|Fantasy|Romance
+2161,"NeverEnding Story, The (1984)",Adventure|Children|Fantasy
+2174,"Beetlejuice (1988)",Comedy|Fantasy
+2193,"Willow (1988)",Action|Adventure|Fantasy
+2253,"Toys (1992)",Comedy|Fantasy
+2268,"Few Good Men, A (1992)",Crime|Drama|Thriller
+2273,"Rush Hour (1998)",Action|Comedy|Crime|Thriller
+2291,"Edward Scissorhands (1990)",Drama|Fantasy|Romance
+2329,"American History X (1998)",Crime|Drama
+2338,"I Still Know What You Did Last Summer (1998)",Horror|Mystery|Thriller
+2353,"Enemy of the State (1998)",Action|Thriller
+2366,"King Kong (1933)",Action|Adventure|Fantasy|Horror
+2387,"Very Bad Things (1998)",Comedy|Crime
+2389,"Psycho (1998)",Crime|Horror|Thriller
+2395,"Rushmore (1998)",Comedy|Drama
+2406,"Romancing the Stone (1984)",Action|Adventure|Comedy|Romance
+2414,"Young Sherlock Holmes (1985)",Action|Adventure|Children|Fantasy|Mystery|Thriller
+2427,"Thin Red Line, The (1998)",Action|Drama|War
+2450,"Howard the Duck (1986)",Adventure|Comedy|Sci-Fi
+2459,"Texas Chainsaw Massacre, The (1974)",Horror
+2470,"Crocodile Dundee (1986)",Adventure|Comedy
+2478,"¡Three Amigos! (1986)",Comedy|Western
+2492,"20 Dates (1998)",Comedy|Romance
+2502,"Office Space (1999)",Comedy|Crime
+2528,"Logan's Run (1976)",Action|Adventure|Sci-Fi
+2529,"Planet of the Apes (1968)",Action|Drama|Sci-Fi
+2542,"Lock, Stock & Two Smoking Barrels (1998)",Comedy|Crime|Thriller
+2571,"Matrix, The (1999)",Action|Sci-Fi|Thriller
+2580,"Go (1999)",Comedy|Crime
+2596,"SLC Punk! (1998)",Comedy|Drama
+2616,"Dick Tracy (1990)",Action|Crime
+2617,"Mummy, The (1999)",Action|Adventure|Comedy|Fantasy|Horror|Thriller
+2628,"Star Wars: Episode I - The Phantom Menace (1999)",Action|Adventure|Sci-Fi
+2640,"Superman (1978)",Action|Adventure|Sci-Fi
+2641,"Superman II (1980)",Action|Sci-Fi
+2644,"Dracula (1931)",Horror
+2648,"Frankenstein (1931)",Drama|Horror|Sci-Fi
+2654,"Wolf Man, The (1941)",Drama|Fantasy|Horror
+2657,"Rocky Horror Picture Show, The (1975)",Comedy|Horror|Musical|Sci-Fi
+2692,"Run Lola Run (Lola rennt) (1998)",Action|Crime
+2700,"South Park: Bigger, Longer and Uncut (1999)",Animation|Comedy|Musical
+2716,"Ghostbusters (a.k.a. Ghost Busters) (1984)",Action|Comedy|Sci-Fi
+2761,"Iron Giant, The (1999)",Adventure|Animation|Children|Drama|Sci-Fi
+2797,"Big (1988)",Comedy|Drama|Fantasy|Romance
+2826,"13th Warrior, The (1999)",Action|Adventure|Fantasy
+2858,"American Beauty (1999)",Drama|Romance
+2872,"Excalibur (1981)",Adventure|Fantasy
+2899,"Gulliver's Travels (1939)",Adventure|Animation|Children
+2916,"Total Recall (1990)",Action|Adventure|Sci-Fi|Thriller
+2944,"Dirty Dozen, The (1967)",Action|Drama|War
+2947,"Goldfinger (1964)",Action|Adventure|Thriller
+2948,"From Russia with Love (1963)",Action|Adventure|Thriller
+2949,"Dr. No (1962)",Action|Adventure|Thriller
+2959,"Fight Club (1999)",Action|Crime|Drama|Thriller
+2985,"RoboCop (1987)",Action|Crime|Drama|Sci-Fi|Thriller
+2987,"Who Framed Roger Rabbit? (1988)",Adventure|Animation|Children|Comedy|Crime|Fantasy|Mystery
+2991,"Live and Let Die (1973)",Action|Adventure|Thriller
+2993,"Thunderball (1965)",Action|Adventure|Thriller
+2997,"Being John Malkovich (1999)",Comedy|Drama|Fantasy
+3033,"Spaceballs (1987)",Comedy|Sci-Fi
+3034,"Robin Hood (1973)",Adventure|Animation|Children|Comedy|Musical
+3052,"Dogma (1999)",Adventure|Comedy|Fantasy
+3053,"Messenger: The Story of Joan of Arc, The (1999)",Drama|War
+3062,"Longest Day, The (1962)",Action|Drama|War
+3147,"Green Mile, The (1999)",Crime|Drama
+3168,"Easy Rider (1969)",Adventure|Drama
+3176,"Talented Mr. Ripley, The (1999)",Drama|Mystery|Thriller
+3243,"Encino Man (1992)",Comedy
+3247,"Sister Act (1992)",Comedy|Crime
+3253,"Wayne's World (1992)",Comedy
+3273,"Scream 3 (2000)",Comedy|Horror|Mystery|Thriller
+3386,"JFK (1991)",Drama|Mystery|Thriller
+3439,"Teenage Mutant Ninja Turtles II: The Secret of the Ooze (1991)",Action|Children|Fantasy
+3440,"Teenage Mutant Ninja Turtles III (1993)",Action|Adventure|Children|Comedy|Fantasy
+3441,"Red Dawn (1984)",Action|Drama|War
+3448,"Good Morning, Vietnam (1987)",Comedy|Drama|War
+3450,"Grumpy Old Men (1993)",Comedy
+3479,"Ladyhawke (1985)",Adventure|Fantasy|Romance
+3489,"Hook (1991)",Adventure|Comedy|Fantasy
+3527,"Predator (1987)",Action|Sci-Fi|Thriller
+3578,"Gladiator (2000)",Action|Adventure|Drama
+3617,"Road Trip (2000)",Comedy
+3639,"Man with the Golden Gun, The (1974)",Action|Adventure|Thriller
+3671,"Blazing Saddles (1974)",Comedy|Western
+3702,"Mad Max (1979)",Action|Adventure|Sci-Fi
+3703,"Road Warrior, The (Mad Max 2) (1981)",Action|Adventure|Sci-Fi|Thriller
+3729,"Shaft (1971)",Action|Crime|Drama|Thriller
+3740,"Big Trouble in Little China (1986)",Action|Adventure|Comedy|Fantasy
+3744,"Shaft (2000)",Action|Crime|Thriller
+3793,"X-Men (2000)",Action|Adventure|Sci-Fi
+3809,"What About Bob? (1991)",Comedy
+4006,"Transformers: The Movie (1986)",Adventure|Animation|Children|Sci-Fi
+5060,"M*A*S*H (a.k.a. MASH) (1970)",Comedy|Drama|War

@@ -7,23 +7,23 @@ use App\Models\Film;
 
 class FetchMoviePosters extends Command
 {
-    protected $signature = 'films:fetch-posters {--limit=50 : Jumlah film yang akan dicari posternya} {--popular : Prioritaskan film dengan rating terbanyak}';
-    protected $description = 'Mencari dan memperbarui URL poster resmi film secara otomatis dari Wikipedia API sesuai judul';
+    protected $signature = 'films:fetch-posters
+        {--limit=250 : Jumlah film yang akan dicari posternya}
+        {--popular : Prioritaskan film dengan rating terbanyak}
+        {--check-urls : Sekalian cek URL eksternal yang rusak/404 dan tarik ulang}';
+    protected $description = 'Mencari dan memperbarui URL poster resmi film secara otomatis dari Wikipedia API (termasuk file lokal yang hilang atau URL rusak)';
 
     public function handle()
     {
         $limit = (int)$this->option('limit');
-        $prioritizePopular = $this->option('popular');
+        $prioritizePopular = (bool)$this->option('popular');
+        $checkUrls = (bool)$this->option('check-urls');
 
         $this->info("=== MEMULAI PENARIKAN POSTER OTOMATIS (Limit: {$limit}) ===");
 
-        $query = Film::where(function ($q) {
-            $q->whereNull('poster_filename')
-              ->orWhere('poster_filename', '');
-        });
+        $query = Film::query();
 
         if ($prioritizePopular) {
-            // Prioritaskan film yang sering dirating oleh pengguna
             $popularIds = \Illuminate\Support\Facades\DB::table('ratings')
                 ->select('movieId')
                 ->groupBy('movieId')
@@ -37,17 +37,48 @@ class FetchMoviePosters extends Command
             $query->orderBy('movieId', 'asc');
         }
 
-        $films = $query->limit($limit)->get();
+        $allFilms = $query->get();
+        $candidates = [];
+
+        foreach ($allFilms as $film) {
+            $pf = trim((string)($film->poster_filename ?? ''));
+
+            if ($pf === '') {
+                $candidates[] = ['film' => $film, 'reason' => 'kosong'];
+                continue;
+            }
+
+            $isUrl = str_starts_with($pf, 'http://') || str_starts_with($pf, 'https://');
+
+            if (!$isUrl) {
+                $exists = \Illuminate\Support\Facades\Storage::disk('public')->exists($pf)
+                    || file_exists(public_path('storage/' . $pf))
+                    || file_exists(public_path($pf));
+                if (!$exists) {
+                    $candidates[] = ['film' => $film, 'reason' => 'file lokal hilang'];
+                }
+                continue;
+            }
+
+            if ($checkUrls && !self::isUrlReachable($pf)) {
+                $candidates[] = ['film' => $film, 'reason' => 'URL rusak'];
+            }
+        }
+
+        $candidates = array_slice($candidates, 0, $limit);
         $totalFound = 0;
         $totalChecked = 0;
 
-        foreach ($films as $film) {
-            $totalChecked++;
-            $this->output->write("(#{$film->movieId}) {$film->title} ... ");
+        $this->info('Ditemukan ' . count($candidates) . ' film yang perlu diperbarui posternya.');
 
-            $poster = $this->fetchPosterFromWiki($film->title);
+        foreach ($candidates as $item) {
+            $film = $item['film'];
+            $reason = $item['reason'];
+            $totalChecked++;
+            $this->output->write("(#{$film->movieId}) [{$reason}] {$film->title} ... ");
+
+            $poster = self::fetchPosterFromWiki($film->title);
             if ($poster) {
-                // Simpan URL poster ke database
                 Film::where('movieId', $film->movieId)->update(['poster_filename' => $poster]);
                 $this->info("✓ DITEMUKAN");
                 $totalFound++;
@@ -163,16 +194,54 @@ class FetchMoviePosters extends Command
 
     private static function wikiGet(string $url): ?string
     {
+        if (function_exists('curl_init')) {
+            $ch = curl_init($url);
+            curl_setopt_array($ch, [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_TIMEOUT        => 8,
+                CURLOPT_USERAGENT      => 'CineMatch/1.0 (https://rahmadeka.site; academic-research@rahmadeka.site)',
+                CURLOPT_SSL_VERIFYPEER => true,
+            ]);
+            $res = curl_exec($ch);
+            $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+            if ($res !== false && $code >= 200 && $code < 300) {
+                return $res;
+            }
+            return null;
+        }
+
         $opts = [
             'http' => [
                 'method'  => 'GET',
-                'header'  => "User-Agent: CineMatch/1.0 (academic-research@cinematch.local)\r\n",
-                'timeout' => 5,
+                'header'  => "User-Agent: CineMatch/1.0 (https://rahmadeka.site; academic-research@rahmadeka.site)\r\n",
+                'timeout' => 8,
             ],
         ];
         $ctx = stream_context_create($opts);
         $res = @file_get_contents($url, false, $ctx);
         return $res === false ? null : $res;
+    }
+
+    private static function isUrlReachable(string $url): bool
+    {
+        if (function_exists('curl_init')) {
+            $ch = curl_init($url);
+            curl_setopt_array($ch, [
+                CURLOPT_NOBODY         => true,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_TIMEOUT        => 6,
+                CURLOPT_USERAGENT      => 'CineMatch/1.0 (https://rahmadeka.site; academic-research@rahmadeka.site)',
+            ]);
+            curl_exec($ch);
+            $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+            return $code >= 200 && $code < 400;
+        }
+
+        $headers = @get_headers($url);
+        return is_array($headers) && isset($headers[0]) && preg_match('/\s(200|301|302)\s/', $headers[0]) === 1;
     }
 
     private static function isValidPosterUrl(string $src): bool

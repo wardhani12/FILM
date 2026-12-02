@@ -607,11 +607,11 @@ class NaiveBayesRecommenderService
 
         // 1. Poster Film Populer MovieLens (Katalog Teratas)
         $popularPosters = [
-            'toy story'            => asset('storage/posters/toy_story.jpg'),
-            'pulp fiction'         => asset('storage/posters/pulp_fiction.jpg'),
-            'forrest gump'         => asset('storage/posters/forrest_gump.jpg'),
-            'dangerous mind'       => asset('storage/posters/dangerous_minds.jpg'),
-            'jumanji'              => asset('storage/posters/jumanji.jpg'),
+            'toy story'            => 'https://upload.wikimedia.org/wikipedia/en/1/13/Toy_Story.jpg',
+            'pulp fiction'         => 'https://upload.wikimedia.org/wikipedia/en/3/3b/Pulp_Fiction_%281994%29_poster.jpg',
+            'forrest gump'         => 'https://upload.wikimedia.org/wikipedia/en/6/67/Forrest_Gump_poster.jpg',
+            'dangerous mind'       => 'https://upload.wikimedia.org/wikipedia/en/2/23/Dangerous_Minds_poster.jpg',
+            'jumanji'              => 'https://upload.wikimedia.org/wikipedia/en/b/b6/Jumanji_poster.jpg',
             'shawshank redemption' => 'https://upload.wikimedia.org/wikipedia/en/8/81/ShawshankRedemptionMoviePoster.jpg',
             'silence of the lambs' => 'https://upload.wikimedia.org/wikipedia/en/8/86/The_Silence_of_the_Lambs_poster.jpg',
             'matrix'               => 'https://upload.wikimedia.org/wikipedia/en/c/c1/The_Matrix_Poster.jpg',

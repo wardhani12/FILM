@@ -1,0 +1,97 @@
+name: CI/CD Deploy to cPanel (rahmadeka.site)
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  ci:
+    name: CI - Test & Validasi Laravel
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, xml, pdo_sqlite, gd, zip
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Siapkan environment & SQLite uji
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          touch database/database.sqlite
+
+      - name: Cek sintaks PHP
+        run: |
+          find app routes database -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Uji migrasi & seeder dataset User 1
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ${{ github.workspace }}/database/database.sqlite
+        run: php artisan migrate:fresh --seed --force
+
+      - name: Uji kompilasi Blade
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ${{ github.workspace }}/database/database.sqlite
+        run: php artisan view:cache
+
+      - name: Jalankan Unit Test Naive Bayes CBF
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ${{ github.workspace }}/database/database.sqlite
+        run: php artisan test --filter=NaiveBayesRecommenderTest
+
+  deploy:
+    name: CD - Deploy Otomatis ke cPanel
+    needs: ci
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: mbstring, xml, pdo_mysql, gd, zip
+          coverage: none
+
+      - name: Install production vendor (siap pakai di cPanel tanpa SSH)
+        run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Sinkronisasi file ke cPanel via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/node_modules/**
+            **/tests/**
+            **/.env
+            **/.env.*
+            **/storage/logs/**
+            **/storage/framework/sessions/**
+            **/storage/framework/cache/data/**
+            **/storage/framework/views/**
+            **/storage/app/public/posters/**
+            **/database/database.sqlite
+            **/phpunit.xml
+            **/dataset_film.xlsx

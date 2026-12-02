@@ -95,3 +95,6 @@ jobs:
             **/database/database.sqlite
             **/phpunit.xml
             **/dataset_film.xlsx
+            **/php.ini
+            **/cgi-bin/**
+            **/.htaccess.bak

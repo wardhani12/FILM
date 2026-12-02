@@ -1,0 +1,9 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/rahb7158/public_html/rahmadeka.site
+    - /bin/mkdir -p $DEPLOYPATH/storage/framework/sessions $DEPLOYPATH/storage/framework/views $DEPLOYPATH/storage/framework/cache/data $DEPLOYPATH/storage/logs $DEPLOYPATH/storage/app/public/posters $DEPLOYPATH/bootstrap/cache
+    - /bin/rsync -av --exclude='.git' --exclude='.github' --exclude='.cpanel.yml' --exclude='.env' --exclude='php.ini' --exclude='.user.ini' --exclude='cgi-bin' --exclude='.well-known' --exclude='vendor' --exclude='tests' --exclude='dataset_film.xlsx' --exclude='storage/logs/*' --exclude='storage/framework/sessions/*' --exclude='storage/framework/cache/data/*' --exclude='storage/framework/views/*' --exclude='storage/app/public/posters/*' ./ $DEPLOYPATH/
+    - /bin/chmod -R 775 $DEPLOYPATH/storage $DEPLOYPATH/bootstrap/cache
+    - cd $DEPLOYPATH && if command -v composer >/dev/null 2>&1; then composer install --no-dev --no-interaction --optimize-autoloader; elif [ -f /opt/cpanel/composer/bin/composer ]; then /usr/local/bin/ea-php84 /opt/cpanel/composer/bin/composer install --no-dev --no-interaction --optimize-autoloader; fi
+    - cd $DEPLOYPATH && /usr/local/bin/ea-php84 artisan config:clear && /usr/local/bin/ea-php84 artisan route:clear && /usr/local/bin/ea-php84 artisan view:clear

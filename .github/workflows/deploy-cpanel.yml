@@ -53,9 +53,9 @@ jobs:
         run: php artisan test --filter=NaiveBayesRecommenderTest
 
   deploy:
-    name: CD - Deploy Otomatis ke cPanel
+    name: CD - Deploy Manual via FTP (Opsional)
     needs: ci
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
 
     steps:

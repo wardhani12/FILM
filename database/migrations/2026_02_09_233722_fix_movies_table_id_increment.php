@@ -10,6 +10,10 @@ return new class extends Migration {
      */
     public function up(): void
     {
+        if (\DB::getDriverName() !== 'mysql') {
+            return;
+        }
+
         try {
             // Check current ID type and set to auto_increment
             \DB::statement('ALTER TABLE movies MODIFY COLUMN movieId INT AUTO_INCREMENT');
@@ -24,6 +28,10 @@ return new class extends Migration {
      */
     public function down(): void
     {
+        if (\DB::getDriverName() !== 'mysql') {
+            return;
+        }
+
         \DB::statement('ALTER TABLE movies MODIFY COLUMN movieId INT');
     }
 };

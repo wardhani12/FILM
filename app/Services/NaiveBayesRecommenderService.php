@@ -730,7 +730,7 @@ class NaiveBayesRecommenderService
                 'cleanTitle'       => trim(explode('(', $movie->title)[0]),
                 'genres'           => array_filter(explode('|', $movie->genres ?? '')),
                 'genres_raw'       => $movie->genres,
-                'rating'           => $meta['paper_r_hat'],
+                'rating'           => $actualRating,
                 'actual_rating'    => $actualRating,
                 'year'             => $this->extractYear($movie->title),
                 'duration'         => $movie->duration ?? '120m',

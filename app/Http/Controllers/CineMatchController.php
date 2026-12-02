@@ -56,11 +56,11 @@ class CineMatchController extends Controller
 
         $lower = strtolower($title);
         $backdrop = null;
-        if (str_contains($lower, 'toy story')) {
+        if (str_contains($lower, 'toy story') && \Illuminate\Support\Facades\Storage::disk('public')->exists('posters/toy_story_backdrop.jpg')) {
             $backdrop = asset('storage/posters/toy_story_backdrop.jpg');
-        } elseif (str_contains($lower, 'pulp fiction')) {
+        } elseif (str_contains($lower, 'pulp fiction') && \Illuminate\Support\Facades\Storage::disk('public')->exists('posters/pulp_fiction.jpg')) {
             $backdrop = asset('storage/posters/pulp_fiction.jpg');
-        } elseif (str_contains($lower, 'forrest gump')) {
+        } elseif (str_contains($lower, 'forrest gump') && \Illuminate\Support\Facades\Storage::disk('public')->exists('posters/forrest_gump.jpg')) {
             $backdrop = asset('storage/posters/forrest_gump.jpg');
         } elseif (str_contains($lower, 'shawshank')) {
             $backdrop = 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1200&auto=format&fit=crop';
@@ -259,6 +259,13 @@ class CineMatchController extends Controller
             return redirect()->route('cinematch.home')->with('error', 'Film tidak ditemukan.');
         }
 
+        $avgRating = DB::table('ratings')
+            ->where('movieId', $id)
+            ->avg('rating');
+        if ($avgRating !== null) {
+            $film->avg_rating = round((float)$avgRating, 1);
+        }
+
         $movie = $this->formatMovie($film);
 
         if ($isLoggedIn) {
@@ -292,7 +299,17 @@ class CineMatchController extends Controller
                 ->where('genres', 'like', '%' . $primaryGenre . '%')
                 ->limit(6)
                 ->get();
-            $similar = $similarRaw->map(fn($f) => $this->formatMovie($f));
+            $similarRatings = DB::table('ratings')
+                ->whereIn('movieId', $similarRaw->pluck('movieId'))
+                ->select('movieId', DB::raw('AVG(rating) as avg_rating'))
+                ->groupBy('movieId')
+                ->pluck('avg_rating', 'movieId');
+            $similar = $similarRaw->map(function ($f) use ($similarRatings) {
+                if (isset($similarRatings[$f->movieId])) {
+                    $f->avg_rating = round((float)$similarRatings[$f->movieId], 1);
+                }
+                return $this->formatMovie($f);
+            });
         }
 
         return view('cinematch.detail', [

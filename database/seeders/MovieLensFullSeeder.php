@@ -77,6 +77,7 @@ class MovieLensFullSeeder extends Seeder
                 $movieId = (int)$row[0];
                 $title   = $row[1];
                 $genres  = $row[2];
+                $poster  = !empty($row[3]) ? $row[3] : null;
 
                 $batch[] = [
                     'movieId'         => $movieId,
@@ -84,7 +85,7 @@ class MovieLensFullSeeder extends Seeder
                     'genres'          => $genres,
                     'description'     => 'Katalog film MovieLens: ' . $title,
                     'duration'        => '120m',
-                    'poster_filename' => null,
+                    'poster_filename' => $poster,
                     'video_filename'  => null,
                 ];
 

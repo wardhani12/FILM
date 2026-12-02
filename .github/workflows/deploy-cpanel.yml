@@ -96,5 +96,7 @@ jobs:
             **/phpunit.xml
             **/dataset_film.xlsx
             **/php.ini
+            **/.user.ini
             **/cgi-bin/**
+            **/.well-known/**
             **/.htaccess.bak
